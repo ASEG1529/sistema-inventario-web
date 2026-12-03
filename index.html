@@ -22,12 +22,12 @@
             font-family: Inter, ui-sans-serif, system-ui, sans-serif;
         }
 
-        input, button {
+        input, button, select {
             transition: all 0.2s ease;
         }
 
         .table-scroll::-webkit-scrollbar {
-            height: 7px;
+            height: 6px;
         }
 
         .table-scroll::-webkit-scrollbar-thumb {
@@ -58,14 +58,14 @@
     <div id="authScreen" class="min-h-screen flex items-center justify-center px-4 py-10">
         <div class="w-full max-w-md bg-white rounded-2xl shadow-sm border border-slate-200 p-8">
             <div class="mb-6">
-                <p class="text-xs font-semibold text-blue-600 uppercase tracking-wide mb-1">
-                    Sistema de Inventario
-                </p>
+                <span class="inline-block text-xs font-semibold text-blue-700 bg-blue-50 border border-blue-100 px-2.5 py-1 rounded-full mb-2">
+                    Edición Emprendedores · Demo Gratis
+                </span>
                 <h1 id="authTitle" class="text-2xl font-bold text-slate-900">
                     Iniciar sesión
                 </h1>
                 <p id="authSubtitle" class="text-sm text-slate-500 mt-1">
-                    Accede con tu cuenta para administrar tu stock en la nube.
+                    Controla tu stock, costos y ganancia diaria desde cualquier dispositivo.
                 </p>
             </div>
 
@@ -112,47 +112,62 @@
                     type="button"
                     class="text-sm text-blue-600 hover:text-blue-700 font-medium"
                 >
-                    ¿No tienes cuenta? Regístrate aquí
+                    ¿No tienes cuenta? Regístrate gratis aquí
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- PANEL PRINCIPAL (OCULTO HASTA INICIAR SESIÓN) -->
-    <div id="appScreen" class="hidden max-w-7xl mx-auto px-4 py-8 md:px-8">
+    <!-- PANEL PRINCIPAL -->
+    <div id="appScreen" class="hidden max-w-7xl mx-auto px-4 py-6 md:px-6">
 
         <!-- ENCABEZADO -->
-        <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
+        <header class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-6">
 
             <div>
-                <p class="text-sm font-semibold text-blue-600 mb-1">
-                    PANEL DE ADMINISTRACIÓN
-                </p>
+                <div class="flex items-center gap-2 mb-1">
+                    <span class="text-xs font-bold uppercase tracking-wider text-blue-600">
+                        Panel de Gestión
+                    </span>
+                    <span class="text-xs font-medium bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full">
+                        Demo Emprendedores
+                    </span>
+                </div>
 
-                <h1 class="text-3xl font-bold text-slate-900">
+                <h1 class="text-2xl sm:text-3xl font-bold text-slate-900">
                     Control de Inventario
                 </h1>
 
-                <p class="text-slate-500 mt-1">
+                <p class="text-sm text-slate-500 mt-1">
                     Conectado como <span id="userEmailLabel" class="font-medium text-slate-700"></span>
                 </p>
             </div>
 
-            <div class="flex flex-wrap items-center gap-3">
+            <div class="flex flex-wrap items-center gap-2.5">
+                <button
+                    id="loadDemoBtn"
+                    type="button"
+                    onclick="loadDemoData()"
+                    class="bg-blue-50 hover:bg-blue-100 border border-blue-200 text-blue-700 font-semibold text-sm px-4 py-2.5 rounded-xl flex items-center gap-1.5"
+                >
+                    <span>✨</span>
+                    Cargar demo de negocio
+                </button>
+
                 <button
                     id="exportBtn"
                     type="button"
                     onclick="exportCSV()"
-                    class="bg-emerald-600 hover:bg-emerald-700 disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold px-5 py-3 rounded-xl shadow-sm flex items-center justify-center gap-2"
+                    class="bg-emerald-600 hover:bg-emerald-700 disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold text-sm px-4 py-2.5 rounded-xl shadow-sm flex items-center gap-1.5"
                 >
                     <span>↓</span>
-                    Exportar a Excel (CSV)
+                    Exportar CSV
                 </button>
 
                 <button
                     id="logoutBtn"
                     type="button"
-                    class="bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 font-semibold px-4 py-3 rounded-xl shadow-sm"
+                    class="bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 font-semibold text-sm px-4 py-2.5 rounded-xl shadow-sm"
                 >
                     Cerrar sesión
                 </button>
@@ -161,59 +176,78 @@
         </header>
 
 
-        <!-- TARJETAS DE RESUMEN -->
-        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
+        <!-- TARJETAS DE RESUMEN (4 MÉTRICAS) -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
 
-            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+            <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200">
                 <div class="flex justify-between items-center">
                     <p class="text-sm font-medium text-slate-500">
                         Total de productos
                     </p>
-                    <span class="text-2xl">📦</span>
+                    <span class="text-xl">📦</span>
                 </div>
-
-                <h2 id="totalProducts" class="text-3xl font-bold mt-3">
+                <h2 id="totalProducts" class="text-2xl sm:text-3xl font-bold mt-2">
                     0
                 </h2>
-
-                <p class="text-xs text-slate-400 mt-2">
-                    Productos registrados
+                <p class="text-xs text-slate-400 mt-1.5">
+                    Referencias registradas
                 </p>
             </div>
 
 
-            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+            <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200">
                 <div class="flex justify-between items-center">
                     <p class="text-sm font-medium text-slate-500">
-                        Valor del inventario
+                        Capital en stock (PVP)
                     </p>
-                    <span class="text-2xl">💰</span>
+                    <span class="text-xl">💰</span>
                 </div>
-
-                <h2 id="totalValue" class="text-3xl font-bold mt-3">
+                <h2 id="totalValue" class="text-2xl sm:text-3xl font-bold mt-2">
                     $0.00
                 </h2>
-
-                <p class="text-xs text-slate-400 mt-2">
-                    Valor total de las existencias
+                <p id="totalCostLabel" class="text-xs text-slate-400 mt-1.5">
+                    Costo invertido: $0.00
                 </p>
             </div>
 
 
-            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+            <div class="bg-white p-5 rounded-2xl shadow-sm border border-emerald-200 bg-gradient-to-br from-white to-emerald-50/40">
+                <div class="flex justify-between items-center">
+                    <p class="text-sm font-semibold text-emerald-800">
+                        Ganancia de hoy
+                    </p>
+                    <span class="text-xl">📈</span>
+                </div>
+                <h2 id="todayProfit" class="text-2xl sm:text-3xl font-bold text-emerald-600 mt-2">
+                    $0.00
+                </h2>
+                <div class="flex items-center justify-between mt-1.5">
+                    <p id="todaySalesCount" class="text-xs text-slate-500">
+                        0 ventas registradas hoy
+                    </p>
+                    <button
+                        type="button"
+                        onclick="toggleSalesModal(true)"
+                        class="text-xs font-semibold text-emerald-700 hover:underline"
+                    >
+                        Ver ventas
+                    </button>
+                </div>
+            </div>
+
+
+            <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200">
                 <div class="flex justify-between items-center">
                     <p class="text-sm font-medium text-slate-500">
                         Stock bajo
                     </p>
-                    <span class="text-2xl">⚠️</span>
+                    <span class="text-xl">⚠️</span>
                 </div>
-
-                <h2 id="lowStock" class="text-3xl font-bold text-red-600 mt-3">
+                <h2 id="lowStock" class="text-2xl sm:text-3xl font-bold text-red-600 mt-2">
                     0
                 </h2>
-
-                <p class="text-xs text-slate-400 mt-2">
-                    Productos que necesitan reposición
+                <p class="text-xs text-slate-400 mt-1.5">
+                    Necesitan reposición
                 </p>
             </div>
 
@@ -221,104 +255,122 @@
 
 
         <!-- CONTENIDO PRINCIPAL -->
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
 
-            <!-- FORMULARIO -->
-            <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 h-fit">
+            <!-- FORMULARIO (4 COLUMNAS EN DESKTOP) -->
+            <section class="xl:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 h-fit">
 
-                <div class="mb-6">
+                <div class="mb-5">
                     <h2 class="text-lg font-bold text-slate-900">
                         Agregar producto
                     </h2>
-
-                    <p class="text-sm text-slate-500 mt-1">
-                        Completa los datos del nuevo producto.
+                    <p class="text-xs text-slate-500 mt-1">
+                        Registra costo y PVP para calcular tu ganancia automática al vender.
                     </p>
                 </div>
 
 
-                <form id="productForm" class="space-y-4">
+                <form id="productForm" class="space-y-3.5">
 
                     <!-- NOMBRE -->
                     <div>
-                        <label for="name" class="block text-sm font-semibold mb-2">
+                        <label for="name" class="block text-xs font-semibold text-slate-700 mb-1.5">
                             Nombre del producto
                         </label>
-
                         <input
                             id="name"
                             type="text"
                             required
                             maxlength="120"
-                            placeholder="Ej. Cuaderno universitario"
-                            class="w-full border border-slate-300 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                            placeholder="Ej. Helado Topsy Vaso"
+                            class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                         >
                     </div>
 
 
                     <!-- CATEGORÍA -->
                     <div>
-                        <label for="category" class="block text-sm font-semibold mb-2">
+                        <label for="category" class="block text-xs font-semibold text-slate-700 mb-1.5">
                             Categoría
                         </label>
-
                         <input
                             id="category"
                             type="text"
                             required
                             maxlength="80"
-                            placeholder="Ej. Papelería"
-                            class="w-full border border-slate-300 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                            placeholder="Ej. Congelados / Bebidas"
+                            class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                         >
                     </div>
 
 
-                    <!-- PRECIO -->
-                    <div>
-                        <label for="price" class="block text-sm font-semibold mb-2">
-                            Precio unitario ($)
-                        </label>
-
-                        <div class="relative">
-                            <span class="absolute left-4 top-3 text-slate-400">$</span>
-
-                            <input
-                                id="price"
-                                type="number"
-                                required
-                                min="0"
-                                step="0.01"
-                                placeholder="0.00"
-                                class="w-full border border-slate-300 rounded-xl pl-9 pr-4 py-3 outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                            >
+                    <!-- COSTO Y PVP -->
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label for="cost" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                                Costo compra ($)
+                            </label>
+                            <div class="relative">
+                                <span class="absolute left-3 top-2.5 text-slate-400 text-sm">$</span>
+                                <input
+                                    id="cost"
+                                    type="number"
+                                    required
+                                    min="0"
+                                    step="0.01"
+                                    placeholder="0.00"
+                                    class="w-full border border-slate-300 rounded-xl pl-7 pr-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                                >
+                            </div>
                         </div>
+
+                        <div>
+                            <label for="price" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                                PVP venta ($)
+                            </label>
+                            <div class="relative">
+                                <span class="absolute left-3 top-2.5 text-slate-400 text-sm">$</span>
+                                <input
+                                    id="price"
+                                    type="number"
+                                    required
+                                    min="0"
+                                    step="0.01"
+                                    placeholder="0.00"
+                                    class="w-full border border-slate-300 rounded-xl pl-7 pr-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                                >
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- VISTA PREVIA DE MARGEN -->
+                    <div id="marginPreview" class="text-xs px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-slate-600 flex justify-between">
+                        <span>Ganancia por unidad:</span>
+                        <strong id="unitProfitPreview" class="text-slate-800">$0.00</strong>
                     </div>
 
 
                     <!-- STOCK ACTUAL Y MÍNIMO -->
                     <div class="grid grid-cols-2 gap-3">
-
                         <div>
-                            <label for="stock" class="block text-sm font-semibold mb-2">
-                                Stock actual
+                            <label for="stock" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                                Stock inicial
                             </label>
-
                             <input
                                 id="stock"
                                 type="number"
                                 required
                                 min="0"
                                 step="1"
-                                value="0"
-                                class="w-full border border-slate-300 rounded-xl px-3 py-3 outline-none focus:ring-2 focus:ring-blue-500"
+                                value="10"
+                                class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-blue-500"
                             >
                         </div>
 
                         <div>
-                            <label for="minStock" class="block text-sm font-semibold mb-2">
+                            <label for="minStock" class="block text-xs font-semibold text-slate-700 mb-1.5">
                                 Stock mínimo
                             </label>
-
                             <input
                                 id="minStock"
                                 type="number"
@@ -326,10 +378,9 @@
                                 min="0"
                                 step="1"
                                 value="5"
-                                class="w-full border border-slate-300 rounded-xl px-3 py-3 outline-none focus:ring-2 focus:ring-blue-500"
+                                class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-blue-500"
                             >
                         </div>
-
                     </div>
 
 
@@ -337,7 +388,7 @@
                     <button
                         id="addProductBtn"
                         type="submit"
-                        class="w-full bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white font-semibold py-3 rounded-xl shadow-sm mt-2"
+                        class="w-full bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white font-semibold text-sm py-3 rounded-xl shadow-sm mt-1"
                     >
                         + Agregar producto
                     </button>
@@ -345,68 +396,69 @@
                 </form>
 
 
-                <div class="mt-6 p-4 bg-blue-50 border border-blue-100 rounded-xl">
+                <div class="mt-4 p-3.5 bg-blue-50 border border-blue-100 rounded-xl">
                     <p class="text-xs text-blue-800 leading-relaxed">
-                        💡 <strong>Consejo:</strong> establece un stock mínimo
-                        para recibir alertas cuando necesites reponer un producto.
+                        💡 <strong>Tip de uso:</strong> Usa <strong>−1</strong> cuando vendas un producto (suma a tu ganancia de hoy) y <strong>+1</strong> cuando repongas mercadería.
                     </p>
                 </div>
 
             </section>
 
 
-            <!-- TABLA DE PRODUCTOS -->
-            <section class="lg:col-span-2 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <!-- TABLA DE PRODUCTOS (8 COLUMNAS EN DESKTOP) -->
+            <section class="xl:col-span-8 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col">
 
                 <!-- CABECERA DE LA TABLA -->
-                <div class="p-6 border-b border-slate-200">
+                <div class="p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
 
-                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                    <div>
+                        <h2 class="text-lg font-bold text-slate-900">
+                            Inventario de productos
+                        </h2>
+                        <p class="text-xs text-slate-500 mt-0.5">
+                            Gestiona existencias y registra ventas rápidas.
+                        </p>
+                    </div>
 
-                        <div>
-                            <h2 class="text-lg font-bold text-slate-900">
-                                Inventario de productos
-                            </h2>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button
+                            id="filterLowBtn"
+                            type="button"
+                            onclick="toggleLowStockFilter()"
+                            class="text-xs font-semibold px-3 py-2.5 rounded-xl border border-slate-300 text-slate-600 hover:bg-slate-50"
+                        >
+                            ⚠️ Solo stock bajo
+                        </button>
 
-                            <p class="text-sm text-slate-500 mt-1">
-                                Consulta y administra tus existencias.
-                            </p>
-                        </div>
-
-                        <div class="relative w-full sm:w-64">
-
-                            <span class="absolute left-3 top-3 text-slate-400">
+                        <div class="relative w-full sm:w-56">
+                            <span class="absolute left-3 top-2.5 text-slate-400 text-sm">
                                 🔎
                             </span>
-
                             <input
                                 id="search"
                                 type="search"
                                 placeholder="Buscar producto..."
-                                class="w-full border border-slate-300 rounded-xl pl-10 pr-4 py-3 outline-none focus:ring-2 focus:ring-blue-500"
+                                class="w-full border border-slate-300 rounded-xl pl-9 pr-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500"
                             >
-
                         </div>
-
                     </div>
 
                 </div>
 
 
-                <!-- TABLA -->
+                <!-- TABLA PULIDA Y COMPACTA -->
                 <div class="overflow-x-auto table-scroll">
 
                     <table class="w-full text-sm text-left">
 
-                        <thead class="bg-slate-50 text-slate-500 uppercase text-xs">
+                        <thead class="bg-slate-50 text-slate-500 uppercase text-[11px] tracking-wider border-b border-slate-200">
                             <tr>
-                                <th class="px-5 py-4">Producto</th>
-                                <th class="px-5 py-4">Precio</th>
-                                <th class="px-5 py-4">Stock</th>
-                                <th class="px-5 py-4">Mínimo</th>
-                                <th class="px-5 py-4">Valor total</th>
-                                <th class="px-5 py-4">Estado</th>
-                                <th class="px-5 py-4 text-center">Acciones</th>
+                                <th class="px-3.5 py-3">Producto</th>
+                                <th class="px-3 py-3 text-right">Costo</th>
+                                <th class="px-3 py-3 text-right">PVP</th>
+                                <th class="px-3 py-3 text-center">Stock</th>
+                                <th class="px-3 py-3 text-center">Estado</th>
+                                <th class="px-3.5 py-3 text-center">Acciones</th>
                             </tr>
                         </thead>
 
@@ -420,7 +472,7 @@
 
 
                 <!-- PIE DE TABLA -->
-                <div class="p-4 border-t border-slate-200 flex justify-between items-center">
+                <div class="px-5 py-3.5 border-t border-slate-200 flex justify-between items-center mt-auto bg-slate-50/50">
                     <p id="tableCount" class="text-xs text-slate-500">
                         0 productos
                     </p>
@@ -436,10 +488,38 @@
 
 
         <!-- PIE DE PÁGINA -->
-        <footer class="text-center text-xs text-slate-400 mt-10">
-            Sistema de Inventario · PWA conectada a Supabase
+        <footer class="text-center text-xs text-slate-400 mt-8 pb-4">
+            Control de Inventario · Herramienta gratuita para pequeños negocios
         </footer>
 
+    </div>
+
+    <!-- MODAL DETALLE DE VENTAS DE HOY -->
+    <div id="salesModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full border border-slate-200 shadow-xl overflow-hidden">
+            <div class="p-5 border-b border-slate-200 flex items-center justify-between">
+                <div>
+                    <h3 class="text-lg font-bold text-slate-900">Ventas registradas hoy</h3>
+                    <p id="modalDateLabel" class="text-xs text-slate-500 mt-0.5"></p>
+                </div>
+                <button
+                    type="button"
+                    onclick="toggleSalesModal(false)"
+                    class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-500 font-bold"
+                >
+                    ✕
+                </button>
+            </div>
+
+            <div id="salesList" class="p-5 max-h-80 overflow-y-auto divide-y divide-slate-100 text-sm">
+                <!-- Lista de ventas del día -->
+            </div>
+
+            <div class="p-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between">
+                <span class="text-xs text-slate-500">Ganancia neta acumulada hoy:</span>
+                <strong id="modalTotalProfit" class="text-base font-bold text-emerald-600">$0.00</strong>
+            </div>
+        </div>
     </div>
 
     <!-- NOTIFICACIONES -->
@@ -471,7 +551,9 @@
 
         let currentUser = null;
         let products = [];
+        let todaySales = [];
         let isRegisterMode = false;
+        let onlyLowStock = false;
 
         // ==========================================
         // 2. REFERENCIAS HTML
@@ -488,11 +570,19 @@
 
         const productForm = document.getElementById("productForm");
         const addProductBtn = document.getElementById("addProductBtn");
+        const costInput = document.getElementById("cost");
+        const priceInput = document.getElementById("price");
+        const unitProfitPreview = document.getElementById("unitProfitPreview");
+
         const productTable = document.getElementById("productTable");
         const searchInput = document.getElementById("search");
+        const filterLowBtn = document.getElementById("filterLowBtn");
 
         const totalProductsElement = document.getElementById("totalProducts");
         const totalValueElement = document.getElementById("totalValue");
+        const totalCostLabel = document.getElementById("totalCostLabel");
+        const todayProfitElement = document.getElementById("todayProfit");
+        const todaySalesCountElement = document.getElementById("todaySalesCount");
         const lowStockElement = document.getElementById("lowStock");
         const tableCountElement = document.getElementById("tableCount");
         const exportButton = document.getElementById("exportBtn");
@@ -536,19 +626,30 @@
                 : "text-xs text-emerald-600 font-medium";
         }
 
+        function updateMarginPreview() {
+            const cost = Number(costInput.value) || 0;
+            const pvp = Number(priceInput.value) || 0;
+            const profit = pvp - cost;
+            unitProfitPreview.textContent = formatMoney(profit);
+            unitProfitPreview.className = profit >= 0 ? "text-emerald-600 font-bold" : "text-red-600 font-bold";
+        }
+
+        costInput.addEventListener("input", updateMarginPreview);
+        priceInput.addEventListener("input", updateMarginPreview);
+
         // ==========================================
-        // 4. AUTENTICACIÓN (LOGIN / REGISTRO / LOGOUT)
+        // 4. AUTENTICACIÓN
         // ==========================================
         toggleAuthModeBtn.addEventListener("click", () => {
             isRegisterMode = !isRegisterMode;
-            authTitle.textContent = isRegisterMode ? "Crear cuenta" : "Iniciar sesión";
+            authTitle.textContent = isRegisterMode ? "Crear cuenta gratis" : "Iniciar sesión";
             authSubtitle.textContent = isRegisterMode
-                ? "Regístrate para empezar a guardar tu inventario en Supabase."
-                : "Accede con tu cuenta para administrar tu stock en la nube.";
+                ? "Crea tu espacio para probar la demo o llevar tu inventario real."
+                : "Controla tu stock, costos y ganancia diaria desde cualquier dispositivo.";
             authSubmitBtn.textContent = isRegisterMode ? "Registrarme" : "Entrar";
             toggleAuthModeBtn.textContent = isRegisterMode
                 ? "¿Ya tienes cuenta? Inicia sesión"
-                : "¿No tienes cuenta? Regístrate aquí";
+                : "¿No tienes cuenta? Regístrate gratis aquí";
         });
 
         authForm.addEventListener("submit", async (event) => {
@@ -562,29 +663,18 @@
 
             try {
                 if (isRegisterMode) {
-                    const { data, error } = await supabaseClient.auth.signUp({
-                        email,
-                        password
-                    });
-
+                    const { data, error } = await supabaseClient.auth.signUp({ email, password });
                     if (error) throw error;
 
                     if (!data.session) {
-                        showToast("Cuenta creada. Revisa tu correo para confirmarla y luego inicia sesión.");
-                        isRegisterMode = false;
-                        toggleAuthModeBtn.click();
-                        toggleAuthModeBtn.click();
+                        showToast("Cuenta creada. Revisa tu correo para confirmarla.");
                     } else {
-                        showToast("¡Cuenta creada y sesión iniciada!");
+                        showToast("¡Bienvenido! Ya puedes probar la demo.");
                     }
                 } else {
-                    const { error } = await supabaseClient.auth.signInWithPassword({
-                        email,
-                        password
-                    });
-
+                    const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
                     if (error) throw error;
-                    showToast("Sesión iniciada correctamente.");
+                    showToast("Sesión iniciada.");
                 }
             } catch (error) {
                 console.error("Error de autenticación:", error);
@@ -601,6 +691,7 @@
                 showToast("Error al cerrar sesión.", "error");
             } else {
                 products = [];
+                todaySales = [];
                 renderProducts();
                 showToast("Sesión cerrada.");
             }
@@ -612,7 +703,7 @@
                 userEmailLabel.textContent = currentUser.email;
                 authScreen.classList.add("hidden");
                 appScreen.classList.remove("hidden");
-                await fetchProducts();
+                await Promise.all([fetchProducts(), fetchTodaySales()]);
             } else {
                 currentUser = null;
                 appScreen.classList.add("hidden");
@@ -621,7 +712,56 @@
         }
 
         // ==========================================
-        // 5. CRUD CON SUPABASE (TABLA: productos)
+        // 5. DATOS DE EJEMPLO (MODO DEMO NEGOCIO)
+        // ==========================================
+        async function loadDemoData() {
+            if (!currentUser) return;
+
+            const demoBtn = document.getElementById("loadDemoBtn");
+            demoBtn.disabled = true;
+            setSyncText("● Cargando ejemplo de negocio...", true);
+
+            const sampleProducts = [
+                { user_id: currentUser.id, nombre: "Helado Topsy Vaso", categoria: "Congelados", costo: 0.35, precio: 0.60, stock: 24, stock_minimo: 8 },
+                { user_id: currentUser.id, nombre: "Helado Skinny Paleta", categoria: "Congelados", costo: 0.45, precio: 0.75, stock: 6, stock_minimo: 10 },
+                { user_id: currentUser.id, nombre: "Agua sin gas 600ml", categoria: "Bebidas", costo: 0.25, precio: 0.50, stock: 30, stock_minimo: 12 },
+                { user_id: currentUser.id, nombre: "Gaseosa personal 400ml", categoria: "Bebidas", costo: 0.42, precio: 0.65, stock: 18, stock_minimo: 6 },
+                { user_id: currentUser.id, nombre: "Cuaderno 100 hojas", categoria: "Papelería", costo: 0.85, precio: 1.35, stock: 4, stock_minimo: 5 },
+                { user_id: currentUser.id, nombre: "Bolígrafo azul", categoria: "Papelería", costo: 0.18, precio: 0.35, stock: 40, stock_minimo: 10 }
+            ];
+
+            const { data, error } = await supabaseClient
+                .from("productos")
+                .insert(sampleProducts)
+                .select();
+
+            demoBtn.disabled = false;
+
+            if (error) {
+                console.error("Error cargando demo:", error);
+                showToast("No se pudieron cargar los datos demo.", "error");
+                setSyncText("● Error de sincronización", true);
+                return;
+            }
+
+            const mapped = (data || []).map(item => ({
+                id: item.id,
+                name: item.nombre,
+                category: item.categoria || "General",
+                cost: Number(item.costo || 0),
+                price: Number(item.precio),
+                stock: Number(item.stock),
+                minStock: Number(item.stock_minimo)
+            }));
+
+            products = [...mapped, ...products];
+            renderProducts();
+            setSyncText("● Sincronizado con Supabase", false);
+            showToast("¡6 productos de ejemplo agregados!");
+        }
+
+        // ==========================================
+        // 6. CRUD PRODUCTOS Y VENTAS DIARIAS
         // ==========================================
         async function fetchProducts() {
             setSyncText("● Cargando inventario...", true);
@@ -633,7 +773,7 @@
 
             if (error) {
                 console.error("Error cargando productos:", error);
-                showToast("Error al cargar productos de Supabase.", "error");
+                showToast("Error al cargar productos.", "error");
                 setSyncText("● Error de sincronización", true);
                 return;
             }
@@ -642,6 +782,7 @@
                 id: item.id,
                 name: item.nombre,
                 category: item.categoria || "General",
+                cost: Number(item.costo || 0),
                 price: Number(item.precio),
                 stock: Number(item.stock),
                 minStock: Number(item.stock_minimo)
@@ -651,20 +792,39 @@
             setSyncText("● Sincronizado con Supabase", false);
         }
 
+        async function fetchTodaySales() {
+            const startOfDay = new Date();
+            startOfDay.setHours(0, 0, 0, 0);
+
+            const { data, error } = await supabaseClient
+                .from("ventas")
+                .select("*")
+                .gte("created_at", startOfDay.toISOString())
+                .order("created_at", { ascending: false });
+
+            if (error) {
+                console.error("Error cargando ventas de hoy:", error);
+                return;
+            }
+
+            todaySales = data || [];
+            updateSummary(products.length);
+        }
+
         productForm.addEventListener("submit", async function(event) {
             event.preventDefault();
-
             if (!currentUser) return;
 
             const name = document.getElementById("name").value.trim();
             const category = document.getElementById("category").value.trim();
-            const price = Number(document.getElementById("price").value);
+            const cost = Number(costInput.value);
+            const price = Number(priceInput.value);
             const stock = Number(document.getElementById("stock").value);
             const minStock = Number(document.getElementById("minStock").value);
 
             if (
-                !name ||
-                !category ||
+                !name || !category ||
+                !Number.isFinite(cost) || cost < 0 ||
                 !Number.isFinite(price) || price < 0 ||
                 !Number.isInteger(stock) || stock < 0 ||
                 !Number.isInteger(minStock) || minStock < 0
@@ -683,6 +843,7 @@
                     user_id: currentUser.id,
                     nombre: name,
                     categoria: category,
+                    costo: cost,
                     precio: price,
                     stock: stock,
                     stock_minimo: minStock
@@ -704,6 +865,7 @@
                 id: data.id,
                 name: data.nombre,
                 category: data.categoria || "General",
+                cost: Number(data.costo || 0),
                 price: Number(data.precio),
                 stock: Number(data.stock),
                 minStock: Number(data.stock_minimo)
@@ -711,12 +873,13 @@
 
             renderProducts();
             productForm.reset();
-            document.getElementById("stock").value = 0;
+            document.getElementById("stock").value = 10;
             document.getElementById("minStock").value = 5;
+            updateMarginPreview();
             document.getElementById("name").focus();
 
             setSyncText("● Sincronizado con Supabase", false);
-            showToast("Producto guardado en la nube.");
+            showToast("Producto guardado correctamente.");
         });
 
         async function changeStock(id, amount) {
@@ -725,14 +888,14 @@
 
             const newStock = product.stock + amount;
             if (newStock < 0) {
-                showToast("El stock no puede ser negativo.", "error");
+                showToast("No hay stock disponible para vender.", "error");
                 return;
             }
 
             const previousStock = product.stock;
             product.stock = newStock;
             renderProducts();
-            setSyncText("● Actualizando stock...", true);
+            setSyncText("● Actualizando...", true);
 
             const { error } = await supabaseClient
                 .from("productos")
@@ -748,6 +911,32 @@
                 return;
             }
 
+            // Si restó stock (-1), registrar como venta del día
+            if (amount < 0 && currentUser) {
+                const qty = Math.abs(amount);
+                const profit = (product.price - product.cost) * qty;
+
+                const { data: saleData, error: saleError } = await supabaseClient
+                    .from("ventas")
+                    .insert([{
+                        user_id: currentUser.id,
+                        producto_id: product.id,
+                        producto_nombre: product.name,
+                        cantidad: qty,
+                        pvp: product.price,
+                        costo: product.cost,
+                        ganancia: profit
+                    }])
+                    .select()
+                    .single();
+
+                if (!saleError && saleData) {
+                    todaySales.unshift(saleData);
+                    updateSummary(products.length);
+                    showToast(`Venta registrada (+${formatMoney(profit)} ganancia)`);
+                }
+            }
+
             setSyncText("● Sincronizado con Supabase", false);
         }
 
@@ -755,7 +944,7 @@
             const product = products.find(item => item.id === id);
             if (!product) return;
 
-            const confirmed = confirm(`¿Estás seguro de eliminar "${product.name}"?`);
+            const confirmed = confirm(`¿Eliminar "${product.name}" del inventario?`);
             if (!confirmed) return;
 
             setSyncText("● Eliminando...", true);
@@ -779,8 +968,16 @@
         }
 
         // ==========================================
-        // 6. RENDERIZADO DE TABLA Y RESUMEN
+        // 7. TABLA PULIDA Y RESUMEN
         // ==========================================
+        function toggleLowStockFilter() {
+            onlyLowStock = !onlyLowStock;
+            filterLowBtn.className = onlyLowStock
+                ? "text-xs font-semibold px-3 py-2.5 rounded-xl bg-red-100 border border-red-300 text-red-700"
+                : "text-xs font-semibold px-3 py-2.5 rounded-xl border border-slate-300 text-slate-600 hover:bg-slate-50";
+            renderProducts();
+        }
+
         function createActionButton(label, className, callback, disabled = false) {
             const button = createElement("button", className, label);
             button.type = "button";
@@ -794,105 +991,111 @@
 
             const search = searchInput.value.trim().toLowerCase();
 
-            const filteredProducts = products.filter(product =>
-                product.name.toLowerCase().includes(search) ||
-                product.category.toLowerCase().includes(search)
-            );
+            const filteredProducts = products.filter(product => {
+                const matchesSearch =
+                    product.name.toLowerCase().includes(search) ||
+                    product.category.toLowerCase().includes(search);
+                const matchesLow = !onlyLowStock || product.stock <= product.minStock;
+                return matchesSearch && matchesLow;
+            });
 
             if (filteredProducts.length === 0) {
                 const row = createElement("tr");
                 const cell = createElement(
                     "td",
-                    "px-5 py-12 text-center text-slate-400",
+                    "px-4 py-12 text-center text-slate-400 text-sm",
                     products.length === 0
-                        ? "Todavía no tienes productos registrados."
-                        : "No se encontraron productos."
+                        ? "Tu inventario está vacío. Agrega un producto o pulsa «Cargar demo de negocio»."
+                        : "No hay productos que coincidan con el filtro."
                 );
-                cell.colSpan = 7;
+                cell.colSpan = 6;
                 row.appendChild(cell);
                 productTable.appendChild(row);
             }
 
             filteredProducts.forEach(product => {
-                const row = createElement("tr", "hover:bg-slate-50 transition-colors");
+                const row = createElement("tr", "hover:bg-slate-50/80 transition-colors");
                 const isLowStock = product.stock <= product.minStock;
+                const unitProfit = product.price - product.cost;
 
                 if (isLowStock) {
-                    row.classList.add("bg-red-50/50");
+                    row.classList.add("bg-red-50/40");
                 }
 
-                // PRODUCTO Y CATEGORÍA
-                const productCell = createElement("td", "px-5 py-4");
-                productCell.appendChild(createElement("p", "font-semibold text-slate-800", product.name));
-                productCell.appendChild(createElement("p", "text-xs text-slate-400 mt-1", product.category));
+                // 1. PRODUCTO Y CATEGORÍA
+                const productCell = createElement("td", "px-3.5 py-3");
+                productCell.appendChild(createElement("p", "font-semibold text-slate-800 leading-snug", product.name));
+                productCell.appendChild(createElement("p", "text-[11px] text-slate-400 mt-0.5", `${product.category} · Mín: ${product.minStock}`));
 
-                // PRECIO
-                const priceCell = createElement("td", "px-5 py-4 whitespace-nowrap");
-                priceCell.textContent = formatMoney(product.price);
+                // 2. COSTO
+                const costCell = createElement("td", "px-3 py-3 text-right text-slate-500 whitespace-nowrap");
+                costCell.textContent = formatMoney(product.cost);
 
-                // STOCK
-                const stockCell = createElement("td", "px-5 py-4");
+                // 3. PVP + MARGEN
+                const pvpCell = createElement("td", "px-3 py-3 text-right whitespace-nowrap");
+                pvpCell.appendChild(createElement("p", "font-semibold text-slate-800", formatMoney(product.price)));
+                pvpCell.appendChild(
+                    createElement(
+                        "p",
+                        "text-[11px] " + (unitProfit >= 0 ? "text-emerald-600" : "text-red-500"),
+                        `${unitProfit >= 0 ? "+" : ""}${formatMoney(unitProfit)} gan.`
+                    )
+                );
+
+                // 4. STOCK
+                const stockCell = createElement("td", "px-3 py-3 text-center");
                 const stockBadge = createElement(
                     "span",
-                    "inline-flex items-center justify-center min-w-10 px-2 py-1 rounded-lg font-bold " +
+                    "inline-flex items-center justify-center min-w-9 px-2 py-0.5 rounded-lg text-xs font-bold " +
                     (isLowStock ? "bg-red-100 text-red-700" : "bg-emerald-100 text-emerald-700"),
                     String(product.stock)
                 );
                 stockCell.appendChild(stockBadge);
 
-                // STOCK MÍNIMO
-                const minCell = createElement("td", "px-5 py-4 text-slate-500");
-                minCell.textContent = product.minStock;
-
-                // VALOR TOTAL
-                const totalCell = createElement("td", "px-5 py-4 font-semibold whitespace-nowrap");
-                totalCell.textContent = formatMoney(product.price * product.stock);
-
-                // ESTADO
-                const statusCell = createElement("td", "px-5 py-4 whitespace-nowrap");
+                // 5. ESTADO
+                const statusCell = createElement("td", "px-3 py-3 text-center whitespace-nowrap");
                 const statusBadge = createElement(
                     "span",
-                    "px-2 py-1 rounded-lg text-xs font-bold " +
+                    "px-2 py-0.5 rounded-full text-[11px] font-semibold " +
                     (isLowStock ? "bg-red-100 text-red-700" : "bg-emerald-100 text-emerald-700"),
-                    isLowStock ? "⚠ Stock bajo" : "✓ Disponible"
+                    isLowStock ? "⚠ Bajo" : "✓ Ok"
                 );
                 statusCell.appendChild(statusBadge);
 
-                // ACCIONES
-                const actionsCell = createElement("td", "px-5 py-4");
-                const actions = createElement("div", "flex items-center justify-center gap-1");
+                // 6. ACCIONES COMPACTAS (VENDER -1 / REPONER +1 / ELIMINAR)
+                const actionsCell = createElement("td", "px-3.5 py-3 whitespace-nowrap");
+                const actions = createElement("div", "flex items-center justify-center gap-1.5");
 
-                const minusButton = createActionButton(
-                    "−",
-                    "w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-lg disabled:opacity-30 disabled:cursor-not-allowed",
+                const sellButton = createActionButton(
+                    "−1",
+                    "h-8 px-2.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-800 font-bold text-xs disabled:opacity-30 disabled:cursor-not-allowed",
                     () => changeStock(product.id, -1),
                     product.stock === 0
                 );
-                minusButton.setAttribute("aria-label", `Restar stock de ${product.name}`);
+                sellButton.title = "Registrar venta (-1 stock)";
 
-                const plusButton = createActionButton(
-                    "+",
-                    "w-8 h-8 rounded-lg bg-blue-100 hover:bg-blue-200 text-blue-700 font-bold text-lg",
+                const restockButton = createActionButton(
+                    "+1",
+                    "h-8 px-2.5 rounded-lg bg-blue-100 hover:bg-blue-200 text-blue-700 font-bold text-xs",
                     () => changeStock(product.id, 1)
                 );
-                plusButton.setAttribute("aria-label", `Sumar stock de ${product.name}`);
+                restockButton.title = "Reponer mercadería (+1 stock)";
 
                 const deleteButton = createActionButton(
                     "🗑",
-                    "w-8 h-8 rounded-lg hover:bg-red-100 text-red-600 ml-1",
+                    "w-8 h-8 rounded-lg hover:bg-red-100 text-red-600 text-xs flex items-center justify-center",
                     () => deleteProduct(product.id)
                 );
-                deleteButton.setAttribute("aria-label", `Eliminar ${product.name}`);
+                deleteButton.title = "Eliminar producto";
 
-                actions.append(minusButton, plusButton, deleteButton);
+                actions.append(sellButton, restockButton, deleteButton);
                 actionsCell.appendChild(actions);
 
                 row.append(
                     productCell,
-                    priceCell,
+                    costCell,
+                    pvpCell,
                     stockCell,
-                    minCell,
-                    totalCell,
                     statusCell,
                     actionsCell
                 );
@@ -905,12 +1108,20 @@
 
         function updateSummary(visibleCount) {
             const totalProducts = products.length;
-            const totalValue = products.reduce((sum, p) => sum + p.price * p.stock, 0);
+            const totalPvpValue = products.reduce((sum, p) => sum + p.price * p.stock, 0);
+            const totalCostValue = products.reduce((sum, p) => sum + p.cost * p.stock, 0);
             const lowStockCount = products.filter(p => p.stock <= p.minStock).length;
 
+            const todayProfit = todaySales.reduce((sum, s) => sum + Number(s.ganancia || 0), 0);
+            const todayUnits = todaySales.reduce((sum, s) => sum + Number(s.cantidad || 1), 0);
+
             totalProductsElement.textContent = totalProducts;
-            totalValueElement.textContent = formatMoney(totalValue);
+            totalValueElement.textContent = formatMoney(totalPvpValue);
+            totalCostLabel.textContent = `Costo invertido: ${formatMoney(totalCostValue)}`;
+            todayProfitElement.textContent = formatMoney(todayProfit);
+            todaySalesCountElement.textContent = `${todayUnits} ${todayUnits === 1 ? "venta hoy" : "ventas hoy"}`;
             lowStockElement.textContent = lowStockCount;
+
             tableCountElement.textContent = `${visibleCount} de ${totalProducts} productos`;
             exportButton.disabled = totalProducts === 0;
         }
@@ -918,7 +1129,54 @@
         searchInput.addEventListener("input", renderProducts);
 
         // ==========================================
-        // 7. EXPORTAR A CSV
+        // 8. MODAL DE VENTAS DEL DÍA
+        // ==========================================
+        function toggleSalesModal(open) {
+            const modal = document.getElementById("salesModal");
+            if (!open) {
+                modal.classList.add("hidden");
+                return;
+            }
+
+            const salesList = document.getElementById("salesList");
+            const modalDateLabel = document.getElementById("modalDateLabel");
+            const modalTotalProfit = document.getElementById("modalTotalProfit");
+
+            modalDateLabel.textContent = new Date().toLocaleDateString("es-EC", {
+                weekday: "long",
+                year: "numeric",
+                month: "long",
+                day: "numeric"
+            });
+
+            salesList.replaceChildren();
+
+            if (todaySales.length === 0) {
+                salesList.appendChild(
+                    createElement("p", "text-center text-slate-400 py-8 text-sm", "Aún no registras ventas hoy. Usa el botón −1 en la tabla al vender.")
+                );
+            } else {
+                todaySales.forEach(sale => {
+                    const row = createElement("div", "py-3 flex items-center justify-between gap-3");
+                    const left = createElement("div");
+                    const time = new Date(sale.created_at).toLocaleTimeString("es-EC", { hour: "2-digit", minute: "2-digit" });
+
+                    left.appendChild(createElement("p", "font-semibold text-slate-800", `${sale.producto_nombre} (x${sale.cantidad})`));
+                    left.appendChild(createElement("p", "text-xs text-slate-400", `${time} · PVP ${formatMoney(sale.pvp)} · Costo ${formatMoney(sale.costo)}`));
+
+                    const right = createElement("span", "font-bold text-emerald-600 whitespace-nowrap", `+${formatMoney(sale.ganancia)}`);
+                    row.append(left, right);
+                    salesList.appendChild(row);
+                });
+            }
+
+            const totalProfit = todaySales.reduce((sum, s) => sum + Number(s.ganancia || 0), 0);
+            modalTotalProfit.textContent = formatMoney(totalProfit);
+            modal.classList.remove("hidden");
+        }
+
+        // ==========================================
+        // 9. EXPORTAR A CSV
         // ==========================================
         function csvEscape(value) {
             let text = String(value ?? "");
@@ -937,10 +1195,12 @@
             const headers = [
                 "Nombre",
                 "Categoria",
-                "Precio unitario",
+                "Costo unitario",
+                "PVP",
+                "Ganancia unitaria",
                 "Stock actual",
                 "Stock minimo",
-                "Valor total",
+                "Valor total PVP",
                 "Estado"
             ];
 
@@ -949,7 +1209,9 @@
                 return [
                     product.name,
                     product.category,
+                    product.cost.toFixed(2),
                     product.price.toFixed(2),
+                    (product.price - product.cost).toFixed(2),
                     product.stock,
                     product.minStock,
                     (product.price * product.stock).toFixed(2),
@@ -978,7 +1240,7 @@
         }
 
         // ==========================================
-        // 8. SESIÓN Y SERVICE WORKER (PWA)
+        // 10. SESIÓN Y SERVICE WORKER (PWA)
         // ==========================================
         supabaseClient.auth.onAuthStateChange((_event, session) => {
             handleSession(session);

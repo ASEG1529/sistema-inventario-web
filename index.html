@@ -12,6 +12,10 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
     <style>
+        <link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#2563eb">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="apple-touch-icon" href="./icon.svg">
         body {
             font-family: Inter, ui-sans-serif, system-ui, sans-serif;
         }
@@ -978,6 +982,12 @@
         supabaseClient.auth.onAuthStateChange((_event, session) => {
             handleSession(session);
         });
+        if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js")
+            .catch((err) => console.error("Error registrando SW:", err));
+    });
+}
     </script>
 
 </body>
